@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ekhopost — Post once. Echo everywhere.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar" id="progress"></div>
+
+<!-- Slide counter -->
+<div class="slide-counter" id="counter">01 / 10</div>
+
+<!-- Navigation arrows -->
+<button class="nav-btn nav-prev" id="prev" aria-label="Previous slide">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button class="nav-btn nav-next" id="next" aria-label="Next slide">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- Deck track -->
+<div class="deck-track" id="track">
+
+  <!-- SLIDE 1 — Cover -->
+  <section class="slide slide-cover" data-slide="1">
+    <div class="cover-bg"></div>
+    <div class="cover-content">
+      <div class="ekho-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="80" height="80">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7A4F6B"/>
+              <stop offset="33%" stop-color="#9B6B8A"/>
+              <stop offset="66%" stop-color="#C084A0"/>
+              <stop offset="100%" stop-color="#E8A87C"/>
+            </linearGradient>
+          </defs>
+          <line class="spoke" x1="60" y1="40" x2="60" y2="25.6" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="66.84" y1="41.21" x2="75.05" y2="18.65" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="72.86" y1="44.68" x2="92.4" y2="21.39" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="77.32" y1="50" x2="92.56" y2="41.2" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="79.7" y1="56.53" x2="90.73" y2="54.58" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="79.7" y1="63.47" x2="106.48" y2="68.2" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="77.32" y1="70" x2="105.03" y2="86" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="72.86" y1="75.32" x2="86.23" y2="91.25" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="66.84" y1="78.79" x2="71.22" y2="90.82" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="60" y1="80" x2="60" y2="102.4" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="53.16" y1="78.79" x2="43.31" y2="105.86" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="47.14" y1="75.32" x2="36.86" y2="87.58" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="42.68" y1="70" x2="34.37" y2="74.8" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="40.3" y1="63.47" x2="21.4" y2="66.81" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="40.3" y1="56.53" x2="10.37" y2="51.25" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="42.68" y1="50" x2="20.51" y2="37.2" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="47.14" y1="44.68" x2="37.89" y2="33.65" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+          <line class="spoke" x1="53.16" y1="41.21" x2="47.14" y2="24.67" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="cover-wordmark">ekhopost</h1>
+      <p class="cover-tagline">Post once. Echo everywhere.</p>
+      <span class="cover-chip">For MSMEs · Solopreneurs · Small businesses</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 — WHY (Pain) -->
+  <section class="slide slide-why" data-slide="2">
+    <div class="slide-inner">
+      <span class="eyebrow reveal">The problem</span>
+      <h2 class="headline-xl reveal delay-1">Every Sunday<br/>gone. Again.</h2>
+      <p class="body-l reveal delay-2">4 platforms. 4 rewrites.<br/>0 consistency. All your time.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 — WHO it hurts -->
+  <section class="slide slide-who" data-slide="3">
+    <div class="slide-inner">
+      <span class="eyebrow reveal">Who feels this</span>
+      <div class="who-chips">
+        <span class="who-chip reveal delay-1">Solopreneurs</span>
+        <span class="who-chip reveal delay-2">MSMEs</span>
+        <span class="who-chip reveal delay-3">Small business owners</span>
+      </div>
+      <p class="body-l reveal delay-4">You shouldn't need an agency<br/>to sound like one.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — WHAT (Reveal) -->
+  <section class="slide slide-what" data-slide="4">
+    <div class="slide-inner centered">
+      <span class="eyebrow reveal">The solution</span>
+      <h2 class="headline-xl reveal delay-1">Meet ekhopost.</h2>
+      <p class="body-l reveal delay-2">On-brand posts across LinkedIn, Instagram,<br/>Facebook &amp; X — from a single rough idea.</p>
+      <div class="platform-row reveal delay-3">
+        <div class="plat-badge li">
+          <div class="plat-icon-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <span>LinkedIn</span>
+        </div>
+        <div class="plat-badge ig">
+          <div class="plat-icon-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+          <span>Instagram</span>
+        </div>
+        <div class="plat-badge fb">
+          <div class="plat-icon-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+          <span>Facebook</span>
+        </div>
+        <div class="plat-badge x">
+          <div class="plat-icon-wrap"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+          <span>X</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — HOW Step 1 -->
+  <section class="slide slide-idea" data-slide="5">
+    <div class="idea-screen">
+      <span class="eyebrow reveal">Step 1 of 4</span>
+      <h2 class="idea-heading reveal delay-1">What's on your<br/>mind today?</h2>
+      <div class="idea-field-wrap reveal delay-2">
+        <span class="typewriter-idea">We just launched our summer collection and want to share it with our audience…</span><span class="caret">|</span>
+      </div>
+      <p class="idea-hint reveal delay-3">Press <kbd>Enter</kbd> to continue · <kbd>Shift+Enter</kbd> for a new line</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 — HOW Step 2 -->
+  <section class="slide slide-s2" data-slide="6">
+    <div class="slide-inner s2-layout">
+      <div class="s2-left">
+        <span class="eyebrow reveal">Step 2 of 4</span>
+        <h2 class="headline-xl reveal delay-1">Watch it design<br/>on-brand.</h2>
+        <p class="body-l reveal delay-2">Your palette, your tone,<br/>your logo. Automatic.</p>
+      </div>
+      <div class="s2-right reveal delay-2">
+        <!-- LinkedIn post card mock -->
+        <div class="pc">
+          <div class="pc-header">
+            <div class="pc-avatar">EP</div>
+            <div class="pc-meta">
+              <div class="pc-name">Ekho Brand Co.</div>
+              <div class="pc-sub">Just now &middot;
+                <svg viewBox="0 0 24 24" width="10" height="10" fill="#0A66C2" style="display:inline;vertical-align:middle"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="pc-caption">
+            <span class="caption-shimmer">Our summer collection is finally here — bold colours, clean lines, crafted to last. Tap the link in bio to shop now.</span>
+          </div>
+          <div class="pc-image-block">
+            <div class="pc-image-inner shimmer-block"></div>
+          </div>
+          <div class="pc-brand-bar">
+            <div class="brand-swatch" style="background:#8A5C7A"></div>
+            <div class="brand-swatch" style="background:#C084A0"></div>
+            <div class="brand-swatch" style="background:#E8A87C"></div>
+            <span class="brand-applied-label">Brand applied</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 — HOW Step 3 -->
+  <section class="slide slide-s3" data-slide="7">
+    <div class="slide-inner s3-layout">
+      <div class="s3-left">
+        <span class="eyebrow reveal">Step 3 of 4</span>
+        <h2 class="headline-xl reveal delay-1">Tweak<br/>if you want.</h2>
+        <p class="body-l reveal delay-2">Edit the caption, swap the image from your library.</p>
+        <p class="body-s reveal delay-3">Totally optional. Most posts go out as-is.</p>
+      </div>
+      <div class="s3-right reveal delay-2">
+        <div class="caption-editor">
+          <div class="plat-tabs">
+            <button class="plat-tab active">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </button>
+            <button class="plat-tab">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              Instagram
+            </button>
+            <button class="plat-tab">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </button>
+            <button class="plat-tab">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              X
+            </button>
+          </div>
+          <div class="caption-textarea-wrap">
+            <p class="caption-text-mock">Our summer collection is finally here — bold colours, clean lines, crafted to last. Tap the link in bio to shop now.<span class="cursor-blink">|</span></p>
+            <div class="char-count-row">
+              <span class="char-count">118 / 3,000</span>
+            </div>
+          </div>
+          <div class="ai-regen-row">
+            <button class="ai-regen-btn">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.5 2.5A6 6 0 1 1 2.5 8" stroke-linecap="round"/><polyline points="2.5,4 2.5,8 6.5,8"/></svg>
+              Regenerate
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 — HOW Step 4 -->
+  <section class="slide slide-s4" data-slide="8">
+    <div class="slide-inner">
+      <span class="eyebrow reveal">Step 4 of 4</span>
+      <h2 class="headline-xl reveal delay-1">One button.<br/>4 platforms.</h2>
+      <div class="pub-grid reveal delay-2">
+        <div class="pub-card li-card">
+          <div class="pub-card-logo" style="background:#0A66C2"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <span class="pub-card-name">LinkedIn</span>
+          <span class="pub-card-tick">✓</span>
+        </div>
+        <div class="pub-card ig-card">
+          <div class="pub-card-logo" style="background:linear-gradient(135deg,#f09433,#dc2743,#bc1888)"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+          <span class="pub-card-name">Instagram</span>
+          <span class="pub-card-tick">✓</span>
+        </div>
+        <div class="pub-card fb-card">
+          <div class="pub-card-logo" style="background:#1877F2"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+          <span class="pub-card-name">Facebook</span>
+          <span class="pub-card-tick">✓</span>
+        </div>
+        <div class="pub-card x-card">
+          <div class="pub-card-logo" style="background:#000"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+          <span class="pub-card-name">X</span>
+          <span class="pub-card-tick">✓</span>
+        </div>
+      </div>
+      <div class="pub-action-row reveal delay-3">
+        <button class="pub-fire-btn" aria-label="Publish">
+          <span class="pub-fire-btn-text">Publish to all</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="pub-sent-label">Posted to 4 platforms ✓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 — What's Inside (bento grid) -->
+  <section class="slide slide-bento" data-slide="9">
+    <div class="bento-wrap">
+      <div class="bento-header">
+        <span class="bento-overline reveal">WHAT'S INSIDE</span>
+        <h2 class="bento-title reveal delay-1">The whole post lifecycle,<br>in one quiet window.</h2>
+      </div>
+      <div class="bento-grid reveal delay-2">
+
+        <!-- Tile 1: One-click publishing -->
+        <article class="btile">
+          <div class="btile-demo">
+            <div class="bpub-grid">
+              <div class="bpub-badge" style="background:#0A66C2"><svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+              <div class="bpub-badge" style="background:linear-gradient(135deg,#f09433,#dc2743,#bc1888)"><svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+              <div class="bpub-badge" style="background:#1877F2"><svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+              <div class="bpub-badge" style="background:#111"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+            </div>
+            <div class="bpub-btn-wrap"><div class="bpub-publish-btn">Publish</div></div>
+          </div>
+          <div class="btile-copy">
+            <p class="btile-title">One-click publishing</p>
+            <p class="btile-sub">4 platforms · now or scheduled</p>
+          </div>
+        </article>
+
+        <!-- Tile 2: AI post generation -->
+        <article class="btile">
+          <div class="btile-demo">
+            <div class="bai-lines">
+              <div class="bai-line bai-full"></div>
+              <div class="bai-line bai-full bai-d1"></div>
+              <div class="bai-line bai-3q bai-d2"></div>
+              <div class="bai-line bai-half bai-d3"></div>
+            </div>
+            <div class="bai-chips">
+              <span class="bai-chip bai-active">Professional</span>
+              <span class="bai-chip">Witty</span>
+              <span class="bai-chip">Bold</span>
+            </div>
+          </div>
+          <div class="btile-copy">
+            <p class="btile-title">AI caption generation</p>
+            <p class="btile-sub">Right tone · right platform</p>
+          </div>
+        </article>
+
+        <!-- Tile 3: Post Lab -->
+        <article class="btile">
+          <div class="btile-demo">
+            <div class="blab-ideas">
+              <div class="blab-idea blab-i1">
+                <span class="blab-arrow">↑</span>
+                <span class="blab-text">Lessons from my first year</span>
+              </div>
+              <div class="blab-idea blab-i2">
+                <span class="blab-arrow">↑</span>
+                <span class="blab-text">Behind the scenes: our process</span>
+              </div>
+              <div class="blab-idea blab-i3">
+                <span class="blab-arrow">↑</span>
+                <span class="blab-text">Why our industry is shifting</span>
+              </div>
+            </div>
+          </div>
+          <div class="btile-copy">
+            <p class="btile-title">Post Lab</p>
+            <p class="btile-sub">Ideas from what's trending now</p>
+          </div>
+        </article>
+
+        <!-- Tile 4: Brand library -->
+        <article class="btile">
+          <div class="btile-demo">
+            <div class="bbrand-swatches">
+              <div class="bswatch" style="background:#7A4F6B"></div>
+              <div class="bswatch" style="background:#C084A0"></div>
+              <div class="bswatch" style="background:#E8A87C"></div>
+              <div class="bswatch" style="background:#F2C6B4"></div>
+              <div class="bswatch" style="background:#1A1118"></div>
+            </div>
+            <div class="bbrand-tones">
+              <span class="bbt-chip">Witty</span>
+              <span class="bbt-chip">Warm</span>
+              <span class="bbt-chip">Minimal</span>
+            </div>
+          </div>
+          <div class="btile-copy">
+            <p class="btile-title">Brand library</p>
+            <p class="btile-sub">Saved once · applied everywhere</p>
+          </div>
+        </article>
+
+        <!-- Tile 5: Increasing reach -->
+        <article class="btile">
+          <div class="btile-demo">
+            <div class="breach-wrap">
+              <div class="breach-bars">
+                <div class="breach-bar breach-b1"></div>
+                <div class="breach-bar breach-b2"></div>
+                <div class="breach-bar breach-b3"></div>
+                <div class="breach-bar breach-b4"></div>
+              </div>
+              <svg class="breach-arrow" viewBox="0 0 28 20" fill="none" width="28" height="20"><path d="M2 16 L10 8 L16 13 L26 3" stroke="url(#reach-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="reach-grad" x1="0" y1="0" x2="28" y2="0"><stop offset="0%" stop-color="#7A4F6B"/><stop offset="100%" stop-color="#E8A87C"/></linearGradient></defs></svg>
+            </div>
+          </div>
+          <div class="btile-copy">
+            <p class="btile-title">Reach that compounds</p>
+            <p class="btile-sub">More platforms · more visibility · more recall</p>
+          </div>
+        </article>
+
+        <!-- Tile 6: Post from a link -->
+        <article class="btile">
+          <div class="btile-demo">
+            <div class="blink-wrap">
+              <div class="blink-field">
+                <span class="blink-text">ekhopost.com/blog/…</span>
+              </div>
+              <div class="blink-result">
+                <svg class="blink-check" viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="10" cy="10" r="9" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.5l2.5 2.5 4.5-5" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="blink-label">Article attached</span>
+              </div>
+            </div>
+          </div>
+          <div class="btile-copy">
+            <p class="btile-title">Post from a link</p>
+            <p class="btile-sub">Paste a URL, get a post</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 — CTA -->
+  <section class="slide slide-cta" data-slide="10">
+    <div class="cover-bg"></div>
+    <div class="cta-content">
+      <div class="ekho-mark small" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="48" height="48">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7A4F6B"/>
+              <stop offset="33%" stop-color="#9B6B8A"/>
+              <stop offset="66%" stop-color="#C084A0"/>
+              <stop offset="100%" stop-color="#E8A87C"/>
+            </linearGradient>
+          </defs>
+          <line x1="60" y1="40" x2="60" y2="25.6" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="66.84" y1="41.21" x2="75.05" y2="18.65" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="72.86" y1="44.68" x2="92.4" y2="21.39" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="77.32" y1="50" x2="92.56" y2="41.2" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="79.7" y1="56.53" x2="90.73" y2="54.58" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="79.7" y1="63.47" x2="106.48" y2="68.2" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="77.32" y1="70" x2="105.03" y2="86" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="72.86" y1="75.32" x2="86.23" y2="91.25" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="66.84" y1="78.79" x2="71.22" y2="90.82" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="60" y1="80" x2="60" y2="102.4" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="53.16" y1="78.79" x2="43.31" y2="105.86" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="47.14" y1="75.32" x2="36.86" y2="87.58" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="42.68" y1="70" x2="34.37" y2="74.8" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="40.3" y1="63.47" x2="21.4" y2="66.81" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="40.3" y1="56.53" x2="10.37" y2="51.25" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="42.68" y1="50" x2="20.51" y2="37.2" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="47.14" y1="44.68" x2="37.89" y2="33.65" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="53.16" y1="41.21" x2="47.14" y2="24.67" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="cta-headline reveal">Start free today.</h2>
+      <p class="cta-sub reveal delay-1">7-day trial · No credit card · ₹799/mo after</p>
+      <a class="cta-btn reveal delay-2" href="https://ekhopost.com" target="_blank" rel="noopener">ekhopost.com →</a>
+    </div>
+  </section>
+
+</div><!-- /deck-track -->
+
+<script src="deck.js"></script>
+</body>
+</html>
